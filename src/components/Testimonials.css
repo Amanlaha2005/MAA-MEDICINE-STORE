@@ -1,0 +1,98 @@
+.testimonial{
+    padding: 100px 8%;
+    background: var(--bg-card);
+    overflow: hidden;
+}
+
+.testimonials-slider-container {
+    width: 100%;
+    position: relative;
+    padding-bottom: 50px; /* space for bullets */
+}
+
+.review-card{
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 40px 32px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.review-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(30, 64, 175, 0.1);
+}
+
+.quote-icon {
+    font-size: 28px;
+    color: rgba(13, 148, 136, 0.15);
+    margin-bottom: 16px;
+    align-self: flex-start;
+}
+
+.stars{
+    margin-bottom: 16px;
+    color: var(--accent);
+    display: flex;
+    gap: 4px;
+    font-size: 14px;
+}
+
+.review-text {
+    color: var(--text-main);
+    line-height: 1.7;
+    font-size: 15px;
+    font-style: italic;
+    margin-bottom: 24px;
+    flex-grow: 1;
+}
+
+.reviewer-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 4px;
+    font-family: var(--font-title);
+}
+
+.reviewer-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Custom Swiper Pagination Bullets */
+.testimonials-swiper .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: var(--text-muted);
+    opacity: 0.3;
+    transition: var(--transition);
+}
+
+.testimonials-swiper .swiper-pagination-bullet-active {
+    width: 28px;
+    border-radius: 5px;
+    background: var(--secondary) !important;
+    opacity: 1;
+}
+
+@media(max-width:768px){
+    .testimonial {
+        padding: 60px 20px;
+    }
+    .review-card {
+        padding: 32px 24px;
+    }
+}

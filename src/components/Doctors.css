@@ -1,0 +1,593 @@
+.doctors {
+    padding: 100px 8%;
+    background: var(--bg-main);
+    overflow: hidden;
+}
+
+.doctor-grid-container {
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.doctor-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 32px 24px;
+    height: 100%;
+    cursor: pointer;
+    position: relative;
+}
+
+.doctor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--secondary-light);
+}
+
+.doctor-card.active {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15), var(--shadow-hover);
+}
+
+/* Image container and wrap for zoom effect */
+.doctor-image-container {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+
+.doctor-img-wrap {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid white;
+    box-shadow: 0 8px 24px rgba(30, 64, 175, 0.1);
+    background: var(--bg-main);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.doctor-card:hover .doctor-img-wrap {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(13, 148, 136, 0.15);
+    border-color: rgba(13, 148, 136, 0.1);
+}
+
+.doctor-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.doctor-card:hover .doctor-img {
+    transform: scale(1.1);
+}
+
+/* Specialist badge */
+.doctor-badge {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(30, 64, 175, 0.2);
+    border: 2px solid white;
+    white-space: nowrap;
+}
+
+.doctor-card-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-top: 10px;
+}
+
+.doctor-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.speciality {
+    display: inline-block;
+    color: var(--secondary);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(13, 148, 136, 0.06);
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    align-self: center;
+}
+
+/* Availability Status Badge */
+.availability-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    background: rgba(30, 64, 175, 0.04);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    margin-top: auto;
+    border: 1px solid var(--border-color);
+}
+
+.chk-icon {
+    color: var(--secondary-light);
+    font-size: 14px;
+}
+
+.view-profile-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: white;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.doctor-card:hover .view-profile-btn {
+    background: var(--secondary);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.15);
+}
+
+.doctor-card.active .view-profile-btn {
+    background: var(--dark);
+    color: white;
+    border-color: transparent;
+}
+
+/* Expanded Profile Modal Styles */
+.doctor-profile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 24px;
+}
+
+.profile-modal-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg), 0 20px 60px rgba(15, 23, 42, 0.2);
+    position: relative;
+    max-width: 960px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Scrollbar styling for modal card */
+.profile-modal-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.profile-modal-card::-webkit-scrollbar-track {
+    background: #f8fafc;
+}
+
+.profile-modal-card::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.profile-modal-card::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.profile-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: var(--transition);
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-close-btn:hover {
+    background: #ef4444;
+    color: white;
+    border-color: transparent;
+    transform: rotate(90deg);
+}
+
+/* Split panel layout styles */
+.profile-split-panel {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    width: 100%;
+    min-height: 480px;
+}
+
+/* Shaded Left Panel */
+.profile-left-panel {
+    background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-right: 1px solid var(--border-color);
+}
+
+.profile-img-frame {
+    width: 180px;
+    height: 180px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 5px solid white;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 24px;
+}
+
+.profile-large-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-left-summary h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.profile-spec-label {
+    display: inline-block;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.profile-exp-label {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.profile-quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.quick-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.quick-btn.phone {
+    background: white;
+    color: var(--primary);
+    border: 1.5px solid var(--border-color);
+}
+
+.quick-btn.phone:hover {
+    border-color: var(--primary);
+    background: rgba(30, 64, 175, 0.02);
+}
+
+.quick-btn.whatsapp {
+    background: #25d366;
+    color: white;
+    border: none;
+}
+
+.quick-btn.whatsapp:hover {
+    background: #20ba5a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+}
+
+/* Clean Right Details Panel */
+.profile-right-panel {
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+.profile-right-header {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.profile-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--secondary);
+    background: rgba(13, 148, 136, 0.08);
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.profile-right-header h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-top: 12px;
+}
+
+/* Credential Meta Grid Cards */
+.profile-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 35px;
+    width: 100%;
+}
+
+.meta-card {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: var(--transition);
+    text-align: left;
+}
+
+.meta-card:hover {
+    background: white;
+    border-color: var(--secondary-light);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+.meta-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.meta-card-icon {
+    font-size: 16px;
+    color: var(--secondary);
+}
+
+.meta-card-header strong {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.meta-card-value {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.meta-card-value.highlight {
+    color: var(--primary);
+    background: rgba(30, 64, 175, 0.05);
+    padding: 2px 8px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+/* Biography Details */
+.profile-bio-details {
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.profile-bio-details h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 12px;
+}
+
+.profile-bio-details h3::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 4px;
+    background: var(--secondary);
+    border-radius: 2px;
+}
+
+.profile-bio-details p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-main);
+}
+
+/* Main Action Banner */
+.profile-booking-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.03) 0%, rgba(13, 148, 136, 0.03) 100%);
+    border: 1px dashed rgba(13, 148, 136, 0.3);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    margin-top: auto;
+    gap: 20px;
+}
+
+.banner-info {
+    text-align: left;
+}
+
+.banner-info h4 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+}
+
+.banner-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.profile-banner-btn {
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    font-size: 13.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(30, 64, 175, 0.15);
+    transition: var(--transition);
+}
+
+.profile-banner-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.25);
+    color: white;
+}
+
+/* Swiper Slider & Mobile Carousel Styles */
+.doctors-slider-container {
+    width: 100%;
+    margin-top: 40px;
+    padding-bottom: 40px;
+}
+
+.doctors-swiper {
+    padding: 10px 4px 50px 4px !important;
+}
+
+.doctors-swiper .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: var(--text-muted);
+    opacity: 0.3;
+    transition: var(--transition);
+}
+
+.doctors-swiper .swiper-pagination-bullet-active {
+    width: 28px;
+    border-radius: 5px;
+    background: var(--secondary) !important;
+    opacity: 1;
+}
+
+/* Responsiveness overrides */
+@media(max-width: 1024px) {
+    .profile-split-panel {
+        grid-template-columns: 280px 1fr;
+    }
+    .profile-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 992px) {
+    .profile-split-panel {
+        grid-template-columns: 1fr;
+    }
+    .profile-left-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 30px 24px;
+    }
+    .profile-right-panel {
+        padding: 30px;
+    }
+    .profile-booking-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .profile-banner-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media(max-width: 768px) {
+    .doctors {
+        padding: 60px 20px;
+    }
+    .profile-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}

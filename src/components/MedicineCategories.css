@@ -1,0 +1,115 @@
+.categories{
+    padding: 100px 8%;
+    background: var(--bg-main);
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.category-card{
+    text-align:center;
+    padding: 40px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.category-card:hover{
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(30, 64, 175, 0.1);
+    background: var(--bg-card);
+}
+
+.category-icon{
+    font-size: 32px;
+    color: var(--secondary);
+    background: rgba(13, 148, 136, 0.08);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: var(--transition);
+}
+
+.category-card:hover .category-icon {
+    background: var(--secondary);
+    color: white;
+    transform: rotate(10deg) scale(1.05);
+}
+
+.category-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.category-card p{
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media(max-width:992px){
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media(max-width:768px){
+    .categories {
+        padding: 60px 20px;
+    }
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    .category-card {
+        padding: 24px 16px;
+    }
+    .category-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+    .category-card h3 {
+        font-size: 16px;
+    }
+    .category-card p {
+        font-size: 13px;
+    }
+}
+
+@media(max-width:480px){
+    .category-grid {
+        gap: 12px;
+    }
+    .category-card {
+        padding: 16px 10px;
+    }
+    .category-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+    .category-card h3 {
+        font-size: 14px;
+    }
+    .category-card p {
+        font-size: 12px;
+    }
+}

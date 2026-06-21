@@ -1,0 +1,99 @@
+.brands {
+    padding: 80px 0;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.brand-marquee-container {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    padding: 10px 0;
+}
+
+/* Gradient fades on left and right edges for premium look */
+.brand-marquee-container::before,
+.brand-marquee-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 15%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.brand-marquee-container::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg-card) 0%, rgba(255,255,255,0) 100%);
+}
+
+.brand-marquee-container::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg-card) 0%, rgba(255,255,255,0) 100%);
+}
+
+.brand-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: scrollBrands 20s linear infinite;
+}
+
+.brand-marquee-track:hover {
+    animation-play-state: paused;
+}
+
+.brand-marquee-group {
+    display: flex;
+    gap: 30px;
+    padding-right: 30px;
+}
+
+.brand-card {
+    flex-shrink: 0;
+    width: 220px;
+    background: var(--bg-card);
+    padding: 24px 30px;
+    text-align: center;
+    border-radius: var(--radius-md);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    font-family: var(--font-title);
+    letter-spacing: 0.5px;
+}
+
+.brand-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(30, 64, 175, 0.15);
+    color: var(--secondary);
+}
+
+@keyframes scrollBrands {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media(max-width:768px){
+    .brands {
+        padding: 50px 0;
+    }
+    .brand-card {
+        width: 180px;
+        padding: 16px 20px;
+        font-size: 16px;
+    }
+    .brand-marquee-group {
+        gap: 16px;
+        padding-right: 16px;
+    }
+}
